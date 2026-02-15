@@ -1,0 +1,726 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Princess Yashu 👑 Ultimate Birthday Experience</title><!-- GOOGLE FONTS --><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Pacifico&display=swap" rel="stylesheet"><style>
+
+/* ================= GLOBAL ================= */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+overflow-x:hidden;
+background:linear-gradient(135deg,#ff0080,#ff66cc,#ffd6f5,#ffcce6);
+background-size:400% 400%;
+animation:bgMove 15s infinite alternate;
+color:white;
+text-align:center;
+}
+
+@keyframes bgMove{
+0%{background-position:left;}
+100%{background-position:right;}
+}
+
+h1{
+font-family:'Pacifico',cursive;
+font-size:42px;
+margin-top:20px;
+animation:titleGlow 2s infinite alternate;
+}
+
+@keyframes titleGlow{
+from{text-shadow:0 0 10px white,0 0 20px pink;}
+to{text-shadow:0 0 20px white,0 0 40px hotpink;}
+}
+
+/* ================= BUTTONS ================= */
+button{
+padding:12px 22px;
+border:none;
+border-radius:30px;
+margin:8px;
+font-weight:bold;
+background:white;
+color:#ff0080;
+cursor:pointer;
+box-shadow:0 0 15px pink;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 0 25px white;
+}
+
+/* ================= CAKE ================= */
+.cake{
+width:260px;
+height:160px;
+margin:40px auto;
+background:linear-gradient(#ff66b2,#ff3399);
+border-radius:30px;
+position:relative;
+box-shadow:0 20px 40px rgba(0,0,0,0.4);
+transition:1s;
+}
+
+.layer{
+position:absolute;
+top:-50px;
+width:260px;
+height:50px;
+background:#ffcce6;
+border-radius:50%;
+}
+
+.candle{
+position:absolute;
+top:-90px;
+left:125px;
+width:10px;
+height:50px;
+background:white;
+}
+
+.flame{
+position:absolute;
+top:-110px;
+left:121px;
+width:20px;
+height:20px;
+background:gold;
+border-radius:50%;
+animation:flicker 0.2s infinite alternate;
+}
+
+@keyframes flicker{
+from{transform:scale(1);} to{transform:scale(1.4);} }
+
+/* ================= SLIDER ================= */
+#slider{
+width:280px;
+height:380px;
+margin:20px auto;
+border-radius:25px;
+overflow:hidden;
+display:none;
+box-shadow:0 0 30px white;
+}
+
+.slide{
+position:absolute;
+width:280px;
+height:380px;
+object-fit:cover;
+opacity:0;
+transition:1s;
+}
+
+.active{
+opacity:1;
+}
+
+/* ================= SECRET MESSAGE ================= */
+#secret{
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+color:#ff0080;
+padding:30px;
+border-radius:25px;
+font-size:20px;
+box-shadow:0 0 40px pink;
+animation:popup 0.5s;
+z-index:1000;
+}
+
+@keyframes popup{
+from{transform:translate(-50%,-50%) scale(0);} to{transform:translate(-50%,-50%) scale(1);} }
+
+/* ================= HEART PARTICLES ================= */
+.heart{
+position:absolute;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh) scale(0);} 
+100%{transform:translateY(-10vh) scale(1.5);} }
+
+/* ================= BALLOONS ================= */
+.balloon{
+position:absolute;
+font-size:40px;
+animation:balloonFloat 10s linear infinite;
+}
+
+@keyframes balloonFloat{
+0%{transform:translateY(100vh);} 
+100%{transform:translateY(-120vh);} }
+
+/* ================= CONFETTI CANVAS ================= */
+#confettiCanvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+z-index:999;
+}
+
+/* ================= TYPING TEXT ================= */
+#typing{
+font-size:22px;
+margin-top:20px;
+min-height:30px;
+}
+
+/* ================= GIFT BOX ================= */
+#gift{
+font-size:60px;
+cursor:pointer;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);} 
+50%{transform:translateY(-15px);} }
+
+/* ================= CURSOR SPARKLE ================= */
+.sparkle{
+position:absolute;
+pointer-events:none;
+animation:sparkleAnim 1s linear forwards;
+}
+
+@keyframes sparkleAnim{
+from{opacity:1;transform:scale(1);} 
+to{opacity:0;transform:scale(0);} }
+
+/* ================= MUSIC CONTROL ================= */
+#musicControl{
+position:fixed;
+top:10px;
+right:10px;
+font-size:24px;
+cursor:pointer;
+}
+
+/* ================= LOVE METER ================= */
+#loveMeter{
+width:300px;
+height:30px;
+border-radius:20px;
+background:white;
+margin:20px auto;
+overflow:hidden;
+}
+
+#loveFill{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#ff0080,#ff66cc);
+transition:2s;
+}
+
+</style></head><body><canvas id="confettiCanvas"></canvas>
+
+<div id="musicControl">🎵</div><h1>Happy Birthday Princess Yashu 👑💖</h1><div id="typing"></div><div class="cake" id="cake">
+<div class="layer"></div>
+<div class="candle"></div>
+<div class="flame" id="flame"></div>
+</div><button onclick="blowCandle()">Blow Candle 🕯</button> <button onclick="cutCake()">Cut Cake 🎂</button> <button onclick="showMemories()">Memories 📸</button> <button onclick="showLove()">Love Meter 💖</button>
+
+<div id="gift" onclick="openGift()">🎁</div><div id="slider">
+<img src="photo1.jpg" class="slide active">
+<img src="photo2.jpg" class="slide">
+<img src="photo3.jpg" class="slide">
+</div><div id="loveMeter"><div id="loveFill"></div></div><div id="secret">
+💌 You are my princess Yashu 👑<br><br>
+You make my life magical ✨<br>
+Forever mine 💖
+</div><audio id="music" loop>
+<source src="khat.mp3" type="audio/mpeg">
+</audio><script>
+
+/* ================= MUSIC ================= */
+let music=document.getElementById("music");
+let musicBtn=document.getElementById("musicControl");
+
+musicBtn.onclick=function(){
+if(music.paused){
+music.play();
+musicBtn.innerHTML="🔊";
+}else{
+music.pause();
+musicBtn.innerHTML="🔇";
+}
+}
+
+/* ================= TYPING EFFECT ================= */
+let text="You are the most special girl in my universe 🌎💖";
+let i=0;
+function type(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,50);
+}
+}
+type();
+
+/* ================= CAKE ================= */
+function blowCandle(){
+document.getElementById("flame").style.display="none";
+confetti();
+}
+
+function cutCake(){
+document.getElementById("cake").style.transform="scale(0.9) rotate(5deg)";
+document.getElementById("secret").style.display="block";
+confetti();
+}
+
+/* ================= SLIDER ================= */
+function showMemories(){
+document.getElementById("slider").style.display="block";
+}
+
+let slides=document.querySelectorAll(".slide");
+let index=0;
+setInterval(()=>{
+slides[index].classList.remove("active");
+index=(index+1)%slides.length;
+slides[index].classList.add("active");
+},3000);
+
+/* ================= HEARTS ================= */
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},300);
+
+/* ================= BALLOONS ================= */
+setInterval(()=>{
+let balloon=document.createElement("div");
+balloon.className="balloon";
+balloon.innerHTML="🎈";
+balloon.style.left=Math.random()*100+"vw";
+document.body.appendChild(balloon);
+setTimeout(()=>balloon.remove(),10000);
+},2000);
+
+/* ================= LOVE METER ================= */
+function showLove(){
+document.getElementById("loveFill").style.width="100%";
+}
+
+/* ================= GIFT ================= */
+function openGift(){
+alert("Surprise! I love you forever 💖👑");
+confetti();
+}
+
+/* ================= CONFETTI ================= */
+let canvas=document.getElementById("confettiCanvas");
+let ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let pieces=[];
+
+function confetti(){
+for(let i=0;i<200;i++){
+pieces.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+size:Math.random()*10,
+speed:Math.random()*3+2
+});
+}
+}
+
+function updateConfetti(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+for(let p of pieces){
+ctx.fillStyle="hsl("+Math.random()*360+",100%,50%)";
+ctx.fillRect(p.x,p.y,p.size,p.size);
+p.y+=p.speed;
+if(p.y>canvas.height)p.y=0;
+}
+
+requestAnimationFrame(updateConfetti);
+}
+updateConfetti();
+
+/* ================= CURSOR SPARKLE ================= */
+document.addEventListener("mousemove",function(e){
+let s=document.createElement("div");
+s.className="sparkle";
+s.innerHTML="✨";
+s.style.left=e.clientX+"px";
+s.style.top=e.clientY+"px";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),1000);
+});
+
+/* ================= AUTO PLAY MUSIC AFTER CLICK ================= */
+document.body.addEventListener("click",function(){
+music.play();
+},{once:true});
+
+
+
+/* ================= COUNTDOWN TIMER ================= */
+let countdownDiv=document.createElement("div");
+countdownDiv.style.fontSize="22px";
+countdownDiv.style.marginTop="15px";
+document.body.insertBefore(countdownDiv,document.getElementById("cake"));
+
+let birthday=new Date();
+birthday.setHours(birthday.getHours()+1);
+
+setInterval(()=>{
+let now=new Date();
+let diff=birthday-now;
+
+if(diff>0){
+let m=Math.floor(diff/60000);
+let s=Math.floor((diff%60000)/1000);
+countdownDiv.innerHTML="Next Surprise in ⏳ "+m+"m "+s+"s";
+}else{
+countdownDiv.innerHTML="Surprise unlocked 🎉";
+confetti();
+}
+},1000);
+
+/* ================= FIREWORKS ================= */
+function createFirework(){
+let fw=document.createElement("div");
+fw.innerHTML="🎆";
+fw.style.position="fixed";
+fw.style.left=Math.random()*100+"vw";
+fw.style.top=Math.random()*50+"vh";
+fw.style.fontSize="40px";
+fw.style.animation="fade 1s linear";
+document.body.appendChild(fw);
+setTimeout(()=>fw.remove(),1000);
+}
+
+setInterval(createFirework,3000);
+
+/* ================= NAME PERSONALIZATION ================= */
+let nameBox=document.createElement("input");
+nameBox.placeholder="Enter Princess Name 👑";
+nameBox.style.padding="10px";
+nameBox.style.borderRadius="20px";
+nameBox.style.border="none";
+nameBox.style.marginTop="15px";
+document.body.insertBefore(nameBox,document.getElementById("typing"));
+
+nameBox.onchange=function(){
+document.querySelector("h1").innerHTML="Happy Birthday "+nameBox.value+" 👑💖";
+}
+
+/* ================= LOVE LETTER ================= */
+let letterBtn=document.createElement("button");
+letterBtn.innerHTML="Open Love Letter 💌";
+document.body.appendChild(letterBtn);
+
+let letter=document.createElement("div");
+letter.style.display="none";
+letter.style.position="fixed";
+letter.style.top="50%";
+letter.style.left="50%";
+letter.style.transform="translate(-50%,-50%)";
+letter.style.background="white";
+letter.style.color="#ff0080";
+letter.style.padding="30px";
+letter.style.borderRadius="20px";
+letter.style.boxShadow="0 0 40px pink";
+letter.innerHTML="My Princess,<br><br>You are my dream, my happiness, and my forever. 💖👑<br><br>Love you always.";
+document.body.appendChild(letter);
+
+letterBtn.onclick=function(){
+letter.style.display="block";
+confetti();
+}
+
+/* ================= BACKGROUND STARS ================= */
+setInterval(()=>{
+let star=document.createElement("div");
+star.innerHTML="⭐";
+star.style.position="fixed";
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*100+"vh";
+star.style.opacity=Math.random();
+document.body.appendChild(star);
+setTimeout(()=>star.remove(),5000);
+},500);
+
+
+
+/* ================= MINI LOVE GAME ================= */
+let gameBtn=document.createElement("button");
+gameBtn.innerHTML="Play Love Game 🎮";
+document.body.appendChild(gameBtn);
+
+let gameBox=document.createElement("div");
+gameBox.style.display="none";
+gameBox.style.position="fixed";
+gameBox.style.top="50%";
+gameBox.style.left="50%";
+gameBox.style.transform="translate(-50%,-50%)";
+gameBox.style.background="white";
+gameBox.style.color="#ff0080";
+gameBox.style.padding="30px";
+gameBox.style.borderRadius="20px";
+gameBox.style.boxShadow="0 0 40px pink";
+gameBox.innerHTML="Catch the hearts 💖";
+document.body.appendChild(gameBox);
+
+let score=0;
+
+function spawnHeart(){
+let heart=document.createElement("div");
+heart.innerHTML="💖";
+heart.style.position="fixed";
+heart.style.left=Math.random()*90+"vw";
+heart.style.top="-50px";
+heart.style.fontSize="30px";
+document.body.appendChild(heart);
+
+let fall=setInterval(()=>{
+heart.style.top=(heart.offsetTop+5)+"px";
+
+if(heart.offsetTop>window.innerHeight){
+heart.remove();
+clearInterval(fall);
+}
+
+heart.onclick=function(){
+score++;
+gameBox.innerHTML="Score: "+score;
+heart.remove();
+clearInterval(fall);
+confetti();
+}
+
+},30);
+}
+
+let gameInterval;
+
+gameBtn.onclick=function(){
+gameBox.style.display="block";
+score=0;
+gameBox.innerHTML="Score: 0";
+gameInterval=setInterval(spawnHeart,800);
+setTimeout(()=>{
+clearInterval(gameInterval);
+gameBox.innerHTML="Final Score 💖: "+score;
+confetti();
+},10000);
+}
+
+/* ================= DAY/NIGHT MODE ================= */
+let modeBtn=document.createElement("button");
+modeBtn.innerHTML="Toggle Day/Night 🌙";
+document.body.appendChild(modeBtn);
+
+let dark=false;
+
+modeBtn.onclick=function(){
+if(!dark){
+document.body.style.background="black";
+document.body.style.color="white";
+dark=true;
+}else{
+document.body.style.background="linear-gradient(135deg,#ff0080,#ff66cc,#ffd6f5)";
+dark=false;
+}
+}
+
+/* ================= FLOATING NAME ================= */
+function floatingName(){
+let n=document.createElement("div");
+n.innerHTML="Yashu 👑";
+n.style.position="fixed";
+n.style.left=Math.random()*100+"vw";
+n.style.top="100vh";
+n.style.fontSize="25px";
+n.style.animation="floatName 6s linear";
+document.body.appendChild(n);
+setTimeout(()=>n.remove(),6000);
+}
+
+setInterval(floatingName,2000);
+
+/* ================= FADE ANIMATION ================= */
+let style=document.createElement("style");
+style.innerHTML=`
+@keyframes floatName{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-120vh);opacity:0;}
+}
+
+@keyframes fade{
+0%{opacity:1;}
+100%{opacity:0;}
+}
+`;
+document.head.appendChild(style);
+
+/* ================= AUTO LOVE POPUPS ================= */
+let messages=[
+"You are my happiness 💖",
+"My princess forever 👑",
+"I love you endlessly 💕",
+"You are my dream ✨",
+"Forever yours 💌"
+];
+
+setInterval(()=>{
+let msg=document.createElement("div");
+msg.innerHTML=messages[Math.floor(Math.random()*messages.length)];
+msg.style.position="fixed";
+msg.style.bottom="10px";
+msg.style.right="10px";
+msg.style.background="white";
+msg.style.color="#ff0080";
+msg.style.padding="10px";
+msg.style.borderRadius="15px";
+msg.style.boxShadow="0 0 20px pink";
+document.body.appendChild(msg);
+setTimeout(()=>msg.remove(),3000);
+},5000);
+
+
+
+/* ================= PASSWORD UNLOCK SYSTEM ================= */
+let lockBtn=document.createElement("button");
+lockBtn.innerHTML="Unlock Secret 🔐";
+document.body.appendChild(lockBtn);
+
+lockBtn.onclick=function(){
+let pass=prompt("Enter love password 💖");
+if(pass==="yashu" || pass==="princess"){
+alert("Secret unlocked 👑");
+confetti();
+showUltimateMessage();
+}else{
+alert("Wrong password 💔");
+}
+}
+
+function showUltimateMessage(){
+let msg=document.createElement("div");
+msg.innerHTML="You are my forever, my love, my Princess Yashu 👑💖";
+msg.style.position="fixed";
+msg.style.top="50%";
+msg.style.left="50%";
+msg.style.transform="translate(-50%,-50%)";
+msg.style.background="white";
+msg.style.color="#ff0080";
+msg.style.padding="40px";
+msg.style.borderRadius="25px";
+msg.style.fontSize="24px";
+msg.style.boxShadow="0 0 50px pink";
+document.body.appendChild(msg);
+}
+
+/* ================= STORY TIMELINE ================= */
+let storyBtn=document.createElement("button");
+storyBtn.innerHTML="Our Story 📖";
+document.body.appendChild(storyBtn);
+
+let storyBox=document.createElement("div");
+storyBox.style.display="none";
+storyBox.style.position="fixed";
+storyBox.style.top="50%";
+storyBox.style.left="50%";
+storyBox.style.transform="translate(-50%,-50%)";
+storyBox.style.background="white";
+storyBox.style.color="#ff0080";
+storyBox.style.padding="30px";
+storyBox.style.borderRadius="20px";
+storyBox.style.boxShadow="0 0 40px pink";
+storyBox.innerHTML="First we met ✨<br>Then we became special 💖<br>Now forever together 👑";
+document.body.appendChild(storyBox);
+
+storyBtn.onclick=function(){
+storyBox.style.display="block";
+confetti();
+}
+
+/* ================= VOICE MESSAGE BUTTON ================= */
+let voiceBtn=document.createElement("button");
+voiceBtn.innerHTML="Play Voice Message 🎤";
+document.body.appendChild(voiceBtn);
+
+let voice=document.createElement("audio");
+voice.src="voice.mp3";
+document.body.appendChild(voice);
+
+voiceBtn.onclick=function(){
+voice.play();
+confetti();
+}
+
+/* ================= PARALLAX EFFECT ================= */
+document.addEventListener("mousemove",function(e){
+let x=(window.innerWidth/2-e.clientX)/50;
+let y=(window.innerHeight/2-e.clientY)/50;
+document.body.style.backgroundPosition=x+"px "+y+"px";
+});
+
+/* ================= FINAL CELEBRATION MODE ================= */
+let finalBtn=document.createElement("button");
+finalBtn.innerHTML="Final Celebration 👑";
+document.body.appendChild(finalBtn);
+
+finalBtn.onclick=function(){
+for(let i=0;i<20;i++){
+setTimeout(confetti,i*200);
+}
+
+let finalMsg=document.createElement("div");
+finalMsg.innerHTML="HAPPY BIRTHDAY MY QUEEN YASHU 👑💖";
+finalMsg.style.position="fixed";
+finalMsg.style.top="40%";
+finalMsg.style.left="50%";
+finalMsg.style.transform="translate(-50%,-50%)";
+finalMsg.style.fontSize="40px";
+finalMsg.style.fontWeight="bold";
+finalMsg.style.textShadow="0 0 30px white";
+document.body.appendChild(finalMsg);
+}
+
+/* ================= AUTO FINAL SURPRISE AFTER TIME ================= */
+setTimeout(()=>{
+confetti();
+let auto=document.createElement("div");
+auto.innerHTML="You are my destiny 💖";
+auto.style.position="fixed";
+auto.style.top="10px";
+auto.style.left="50%";
+auto.style.transform="translateX(-50%)";
+auto.style.fontSize="28px";
+document.body.appendChild(auto);
+},15000);
+
+</script></body>
+</html>
